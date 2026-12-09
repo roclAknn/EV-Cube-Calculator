@@ -4,13 +4,13 @@
 
 /*==================== キューブ定義＆設定データ ====================*/
 const cubetypes = [
-  ["レッドキューブ（ネオ）", regularKMS, "red", 0],
-  ["ブラックキューブ（メガ）", regularKMS, "black", 1],
-  ["名匠キューブ・イベントリング", regularKMS, "meister", 2],
-  ["職人キューブ", regularKMS, "craftman", 3],
-  ["怪しいキューブ", regularKMS, "occult", 4],
-  ["アディショナル・ホワイトアディ", additionalKMS, "additional", 5],
-  ["怪しいアディショナル（レアアディ）", additionalKMS, "rareadditional", 6],
+  ["ネオキューブ", regularKMS, "red", 0],
+  ["メガキューブ", regularKMS, "black", 1],
+  ["ゴールドキューブ・名匠・イベントリング", regularKMS, "meister", 2],
+  ["シルバーキューブ・職人", regularKMS, "craftman", 3],
+  ["ブロンズキューブ・怪しい", regularKMS, "occult", 4],
+  ["ネオアディ・ホワイトアディキューブ", additionalKMS, "additional", 5],
+  ["レアアディ・ブロンズアディキューブ", additionalKMS, "rareadditional", 6],
   ["TMS/ユニキューブ", regularTMS, "uni", 7],
   ["***/ヘキサキューブ（無償テーブル）", regularKMS, "hexa", 8],
   ["KMS/プライムキューブ", regularKMS, "prime", 9],
