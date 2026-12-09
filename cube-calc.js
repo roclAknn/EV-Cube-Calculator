@@ -14,7 +14,9 @@ const cubetypes = [
   ["TMS/ユニキューブ", regularTMS, "uni", 7],
   ["***/ヘキサキューブ（無償テーブル）", regularKMS, "hexa", 8],
   ["KMS/プライムキューブ", regularKMS, "prime", 9],
-  ["KMS/プライムアディショナル", additionalKMS, "primeadditional", 10]
+  ["KMS/プライムアディショナル", additionalKMS, "primeadditional", 10],
+  ["***/シンクロキューブ（有償テーブル）", regularKMS, "equality", 11],
+  ["***/シンクロキューブ（無償テーブル）", regularKMS, "equality2", 12]
 ];
 
 const cubegroups = [
@@ -22,7 +24,7 @@ const cubegroups = [
   ["KMS / 上潜在 / 無償テーブル", [2, 3, 4]],
   ["KMS / 下潜在 / 共通テーブル", [5, 6]],
   ["特殊キューブ", [7, 8]],
-  ["JMS未実装", [9, 10]]
+  ["JMS未実装", [9, 10, 11, 12]]
 ];
 
 const tempeqplv = [250, 200, 160, 150, 140, 130, 120, 110, 100, 0];
@@ -651,16 +653,17 @@ function createcubetable(exportdata) {
 
   const fragment = new DocumentFragment();
   createpotentialline(eqp, rank, lv);
-  createpotentialline(eqp, rank + 1, lv);
+  const ishide = /^equality/.test(cubename);
+  createpotentialline(eqp, rank + 1, lv, ishide);
   ownerdiv.appendChild(fragment);
 
   // 絞り込み適用
   const filterLabel = document.getElementById("filter-slider-label");
   const curFilter = filterLabel?.posIdx ?? 1;
-  
+
   onchangedisplayamount(curFilter);
 
-  function createpotentialline(eqp, rank, lv) {
+  function createpotentialline(eqp, rank, lv, ishide = false) {
     if (!data.equipmentpotential[cubename] || !data.equipmentpotential[cubename][eqp] || !data.equipmentpotential[cubename][eqp][rank]) {
       return;
     }
@@ -668,7 +671,6 @@ function createcubetable(exportdata) {
     const trdatas = [];
     let sumweight = 0;
     const weights = [0];
-
     data.equipmentpotential[cubename][eqp][rank].forEach(pdata => {
       const { name, id, weight, depth } = pdata;
       const val = pdata.getValue(lv);
@@ -679,6 +681,8 @@ function createcubetable(exportdata) {
 
     weights[0] = sumweight;
     window.exportdata.weights.push(weights);
+
+    if (ishide) return;
 
     trdatas.forEach(trdata => {
       const { name, val, weight, depth, id } = trdata;
