@@ -300,6 +300,7 @@ main.fit {
 .custom-select-dropdown {
   display: none;
   position: absolute;
+  overscroll-behavior: contain;
   top: 100%;
   left: 0;
   width: 300px;
