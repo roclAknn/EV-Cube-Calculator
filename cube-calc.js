@@ -121,7 +121,7 @@ function initCustomCubeSelect() {
       const [name, , , imgIdx] = cubetypes[idx];
       html += `
         <div class="custom-select-item" data-cube-index="${idx}">
-          <span class="cube-icon-wrapper"><span class="cube-icon-thumb" style="background-position: 50% ${-32 * imgIdx}px;"></span></span>
+          <span class="cube-icon-wrapper"><span class="cube-icon-thumb" style="background-position: 50% ${(-32-1) * imgIdx}px;"></span></span>
           <span class="custom-select-item-name">${name}</span>
         </div>
       `;
