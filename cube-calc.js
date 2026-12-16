@@ -8,7 +8,7 @@ const cubetypes = [
   ["メガキューブ", regularKMS, "black", 1],
   ["ゴールドキューブ・名匠・イベントリング", regularKMS, "meister", 2],
   ["シルバーキューブ・職人", regularKMS, "craftman", 3],
-  ["ブロンズキューブ・怪しい", regularKMS, "occult", 4],
+  ["怪しいキューブ", regularKMS, "occult", 4],
   ["ネオアディキューブ・メガアディ", additionalKMS, "additional", 5],
   ["レアアディキューブ・ブロンズアディ", additionalKMS, "rareadditional", 6],
   ["TMS/ユニキューブ", regularTMS, "uni", 7],
