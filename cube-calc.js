@@ -153,7 +153,7 @@ function initCustomCubeSelect() {
 function selectCubeByIndex(idx) {
   const [name, , , imgIdx] = cubetypes[idx];
   const trigger = document.getElementById("cube-select-trigger");
-  trigger.querySelector(".cube-selected-icon").style.backgroundPosition = `50% ${-32 * imgIdx}px`;
+  trigger.querySelector(".cube-selected-icon").style.backgroundPosition = `50% ${(-32-1) * imgIdx}px`;
   trigger.querySelector(".cube-selected-name").innerText = name;
   trigger.dataset.value = idx;
 
@@ -326,7 +326,7 @@ function conditionUpdate() {
   const rank = window.selectedrank;
 
   const cubeIcon = document.getElementById("condition-cube-icon");
-  cubeIcon.style.backgroundPosition = `50% ${-32 * cubeImgIdx}px`;
+  cubeIcon.style.backgroundPosition = `50% ${(-32-1) * cubeImgIdx}px`;
 
   const eqpIcon = document.getElementById("condition-eqp-icon");
   if (eqp >= 0) {
